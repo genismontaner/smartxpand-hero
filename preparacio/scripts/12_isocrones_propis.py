@@ -33,7 +33,7 @@ def isocrones(lon, lat, perfil):
     """Demana a ORS les isòcrones d'un punt per als tres temps alhora."""
     cos = json.dumps({"locations": [[lon, lat]], "range": [m * 60 for m in MINUTS]}).encode()
     peticio = urllib.request.Request(
-        f"https://api.openrouteservice.org/v2/isochrones/{perfil}",
+        f"https://api.heigit.org/openrouteservice/v2/isochrones/{perfil}",
         data=cos,
         headers={"Authorization": CLAU, "Content-Type": "application/json"},
     )

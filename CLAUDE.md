@@ -129,7 +129,7 @@ En cada paso:
 | Cadena propia del caso | VivaGym (real, low cost), caso ilustrativo. No tenemos su rendimiento real: la calibración se demuestra con carga de fichero. |
 | Área de un punto | Suma de celdas de una rejilla de población de 100 m dentro del radio o de la isócrona (sin librerías de geometría pesadas). |
 | Puntuación de un punto | Cada criterio comparado con los centros propios (percentil entre ellos, mismos parámetros). Población: más es mejor; competencia (segmentos elegidos) y solapamiento: menos es mejor; renta por hogar: cuanto más cerca de la mediana de los centros propios, mejor. Pesos iniciales 35/25/25/15. Umbral sí/no por defecto 50 (= mediana de los centros). El solapamiento de un centro propio de referencia se mide con los otros centros. Código en `js/mirroring.js`. |
-| Isócronas | OpenRouteService con clave en el navegador (500/día en el plan gratuito). A pie 5/10/15 min y coche 5 min (decidido el 22/11/2026): en coche, 10 min sale de la zona con datos (Barcelona + 3 km) en 6 de los 24 centros y 15 min en 22; se muestran como "fuera de la zona con datos". Isócronas de los centros propios precalculadas (script 12, `data/isocrones_propis.geojson`). |
+| Isócronas | OpenRouteService con clave en el navegador (500/día en el plan gratuito). A pie 5/10/15 min y coche 5 min (decidido el 22/11/2026): en coche, 10 min sale de la zona con datos (Barcelona + 3 km) en 6 de los 24 centros y 15 min en 22; se muestran como "fuera de la zona con datos". Isócronas de los centros propios precalculadas (script 12, `data/isocrones_propis.geojson`). Desde el 25/11/2026 la API está en `api.heigit.org/openrouteservice/...` (la antigua `api.openrouteservice.org` responde 410); cambiado el 28/11/2026. |
 | Mapa | Leaflet. HTML/CSS/JS sin frameworks. |
 | Publicación | GitHub Pages, web independiente. |
 | Licencia | Código y textos propios: todos los derechos reservados (decidido el 23/11/2026; `LICENSE`). Los datos de terceros conservan su licencia (tabla en el README). Se puede abrir más adelante; al revés, no. |
@@ -183,7 +183,8 @@ umbral 50) salían **259 / 252 / 113** zonas y 682 por regla previa; con la comp
 low cost completa (23/11/2026), **249 / 262 / 113** y 682: es la referencia actual. Paso 8.2: la web ya ofrece isócrona a pie (5/10/15) en el mapa de zonas
 si existe `data/isocrones_hexagons.geojson` (script 13: 1.092 zonas, 5 por petición; ORS solo deja
 unas 50 peticiones de isócronas al día aunque su panel diga 500; tarea programada diaria
-a las 10 h desde el 22/11/2026; 49 zonas hechas el 23/11/2026). No necesita
+a las 10 h desde el 22/11/2026; 5 puntos por petición confirmado el 24/11 con 225 zonas en un día;
+279 de 1.092 hechas el 28/11/2026, parado del 25 al 28/11 por el cambio de URL de ORS). No necesita
 clave: centros propios y zonas están precalculados. Hasta tenerlo, solo radio. Un solo juego de
 controles (`#controls-comuns`) se mueve entre la pestaña «Parámetros» y
 «Evaluar un local».

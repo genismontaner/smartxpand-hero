@@ -154,7 +154,7 @@ async function demanaIsocrones(lat, lon, mode) {
   const desa = (min, valor) => isocrones.memoria.set(`${mode}|${min}|${posicio}`, valor);
 
   try {
-    const resposta = await fetch(`https://api.openrouteservice.org/v2/isochrones/${MODES_ISOCRONA[mode].perfil}`, {
+    const resposta = await fetch(`https://api.heigit.org/openrouteservice/v2/isochrones/${MODES_ISOCRONA[mode].perfil}`, {
       method: "POST",
       headers: { Authorization: isocrones.clau, "Content-Type": "application/json" },
       body: JSON.stringify({ locations: [[lon, lat]], range: minuts.map((m) => m * 60) }),

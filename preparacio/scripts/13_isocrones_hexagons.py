@@ -24,6 +24,8 @@ que llegeix la web (abans, la web no ofereix isòcrones al mapa de zones).
 --maxim: peticions d'aquesta execució (per defecte 45: deixa marge per provar
 la web en local, que gasta de la mateixa quota). --grup: punts per petició (1–5).
 Necessita la clau d'ORS a config/ors_clau.txt (fitxer local, fora de git).
+Adreça de l'API: api.heigit.org/openrouteservice (des del 25/11/2026 l'antiga
+api.openrouteservice.org respon 410 "Deprecated HeiGIT API URL").
 """
 import argparse
 import json
@@ -60,7 +62,7 @@ def isocrones(punts):
     Retorna una llista amb les isòcrones de cada punt, en el mateix ordre."""
     cos = json.dumps({"locations": [list(p) for p in punts], "range": [m * 60 for m in MINUTS]}).encode()
     peticio = urllib.request.Request(
-        "https://api.openrouteservice.org/v2/isochrones/foot-walking",
+        "https://api.heigit.org/openrouteservice/v2/isochrones/foot-walking",
         data=cos,
         headers={"Authorization": CLAU, "Content-Type": "application/json"},
     )
