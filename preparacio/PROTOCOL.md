@@ -10,11 +10,19 @@ para repetir el análisis en otra ciudad. El caso de referencia es Barcelona.
 - **Descargas originales:** `preparacio/dades_brutes/` (fuera de git; se pueden
   volver a descargar con las URLs de este documento).
 
-Los scripts `01` y `02` son Python normal. Los scripts `03` a `07` se ejecutan
-**dentro de QGIS** (Consola de Python → Mostrar editor → abrir el fichero → Ejecutar).
+Los scripts `00`, `03`, `06`, `07`, `09` y `11` se ejecutan **dentro de QGIS**
+(Consola de Python → Mostrar editor → abrir el fichero → Ejecutar). El resto son
+Python normal.
 
-> **Pendiente de automatizar:** los pasos 1.3 y 2.4 se hicieron a mano en QGIS.
-> Están descritos con detalle para poder repetirlos, pero aún no tienen script.
+**Orden para regenerar `data/`:** `01` → `08` → `00` → `03` → `06` → `07` → `09`;
+clubes: `02`, `10`, `14` → `11`; isócronas: `12` y `13`.
+
+Desde el 29/11/2026 no queda ningún paso manual en QGIS: el límite municipal lo
+hace `00_limit_municipal.py`, y la capa de clubes en QGIS (antiguo paso 2.4) solo
+la usaba el método del MVP. Los scripts `04` y `05` (indicadores precalculados del
+MVP) están en `scripts/mvp/` como histórico: la web ya no los necesita. Comprobado
+regenerando el límite, los hexágonos, el suelo y la exportación en una copia del
+GeoPackage: el resultado coincide con los ficheros publicados.
 
 ---
 
@@ -38,21 +46,17 @@ municipios, distritos y secciones censales por provincias* → la provincia.
 - Calcula `pob_18_64 = población × (100 − % menores de 18 − % de 65 y más) / 100`.
 - Genera `dades_intermedies/adrh_<año>_seccions_p<prov>.csv` y su `.csvt`.
 
-**1.3 · Área de estudio en QGIS** *(manual)*
+**1.3 · Límite municipal** — `scripts/00_limit_municipal.py` *(dentro de QGIS)*
 
-1. Cargar `SECC_CE_20240101.shp` filtrando la provincia (`CPRO = '08'`) y
-   reproyectar a EPSG:25831.
-2. Extraer las secciones del municipio (`CUMUN = '08019'`) y disolverlas → capa
-   `limit_barcelona`.
-3. Buffer de 800 m del límite → capa `area_estudi_800m`.
-4. Extraer las secciones que intersecan el buffer (incluye municipios vecinos,
-   para evitar el efecto borde).
-5. Cargar el CSV del paso 1.2 **con el proveedor OGR** (respeta el `.csvt`) y
-   unirlo por `CUSEC` = `cusec` → capa `seccions_adrh_2024`.
-6. Guardar las tres capas en `area_estudi.gpkg`.
+Extrae del shapefile de secciones 2024 las del municipio (`MUNICIPI = '08019'`),
+las reproyecta a `CRS` (EPSG:25831) y las disuelve → capa `limit_barcelona` en
+`area_estudi.gpkg`. Parámetros: `MUNICIPI`, `NOM`, `CRS`. Barcelona: 1.068
+secciones, 102,30 km².
 
-Validación: todas las secciones deben unirse; la suma de población del municipio
-debe coincidir con la del ADRH.
+Hasta el 29/11/2026 este paso era manual y además creaba un buffer de 800 m
+(`area_estudi_800m`) y la capa `seccions_adrh_2024`: solo los usaba el método del
+MVP (`scripts/mvp/`). La graella de población (`09`) lee directamente el
+shapefile y los CSV del ADRH y del Censo.
 
 ## 2. Clubes propios y competencia
 
@@ -89,19 +93,22 @@ coordenadas y se geocodifica con el ICGC. McFit España redirige a Basic-Fit.
 `11_exportar_clubs_segments.py` toma estas marcas solo de este fichero y filtra
 Barcelona + 3 km.
 
-**2.4 · Capa de clubes en QGIS** *(manual)*
-Cargar el CSV como puntos (`lon`, `lat`, EPSG:4326), reproyectar a EPSG:25831,
-quedarse con los que caen dentro de `area_estudi_800m` y guardar como
-`clubs_<fecha>` en `area_estudi.gpkg`.
+**2.4 · Capa de clubes en QGIS** — *retirado el 29/11/2026*: solo la usaba
+`scripts/mvp/05_competencia_solapament.py`. Los clubes de la web salen de
+`11_exportar_clubs_segments.py`, que lee los CSV directamente.
 
 ## 3. Graella e indicadores (dentro de QGIS)
 
 | Script | Qué hace | Parámetros |
 |---|---|---|
 | `03_graella.py` | Hexágonos con el centro dentro del límite → `hexagons_300m` | `AMPLADA`, `CRS`, `CAPA_LIMIT` |
-| `04_poblacio_renda.py` | Interpolación areal en un círculo de `RADI` m → `hex_indicadors` (población, población objetivo, renta ponderada) | `RADI` |
-| `05_competencia_solapament.py` | Competidores abiertos a ≤ `RADI`, % de solapamiento con la unión de los círculos propios, distancia al club propio más cercano | `RADI`, `MARCA_PROPIA`, `CAPA_CLUBS` |
-| `06_muc.py` | % del hexágono en suelo no urbanizable y clase de suelo (`urba` / `parcial` / `no_urbanitzable`) | `LLINDAR_NO_URBANITZABLE` |
+| `06_muc.py` | Añade a `hexagons_300m` el % en suelo no urbanizable y la clase de suelo (`urba` / `parcial` / `no_urbanitzable`) | `LLINDAR_NO_URBANITZABLE` |
+| `09_graella_poblacio.py` | Graella de 100 m (límite + 3 km) con población por tramos de 5 años, hogares y renta → `data/poblacio_100m.json` | `CELA`, `FRANJA` |
+
+Retirados (método del MVP, en `scripts/mvp/`): `04_poblacio_renda.py` (población y
+renta en un círculo → `hex_indicadors`) y `05_competencia_solapament.py`
+(competencia y solapamiento precalculados). Barcelona con `00` + `03` + `06`:
+1.306 hexágonos, 214 en suelo no urbanizable → 1.092 zonas.
 
 Descarga del MUC usada en `06_muc.py` (servicio de la Diputació de Barcelona,
 capa 0 "MUC Classificació", recortada al rectángulo del área de estudio):

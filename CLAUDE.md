@@ -236,7 +236,6 @@ Antes de un commit con el GeoPackage abierto en QGIS:
 
 ## Pendientes fuera del plan
 
-- Automatizar los pasos manuales de QGIS (ver `preparacio/PROTOCOL.md`).
 - Comprobar la tarjeta de LinkedIn con el Post Inspector.
 - Probar con un director de expansión real.
 

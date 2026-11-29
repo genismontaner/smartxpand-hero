@@ -1,13 +1,13 @@
 """
 Pas 3.4 · Filtre urbanístic preliminar amb el Mapa urbanístic de Catalunya (MUC).
 
-S'executa DINS de QGIS, després de 05_competencia_solapament.py.
+S'executa DINS de QGIS, després de 03_graella.py.
 
 Font: MUC, capa "Classificació", Departament de Territori (Generalitat de
 Catalunya), versió gener 2023, servida per la Diputació de Barcelona:
 https://gissrv.diba.cat/arcgis/rest/services/CARTOBASE/MUC/MapServer/0
 
-Afegeix a 'hex_indicadors':
+Afegeix a 'hexagons_300m' (fins al 29/11/2026, a 'hex_indicadors', del mètode del MVP):
 - pct_no_urbanitzable: % de la superfície de l'hexàgon en sòl no urbanitzable
 - sol: 'urba' (0 %), 'parcial' (>0 i <=50 %) o 'no_urbanitzable' (>50 %)
 
@@ -23,7 +23,7 @@ LLINDAR_NO_URBANITZABLE = 50  # % a partir del qual l'hexàgon es descarta
 GPKG = "/Users/genismontaner/Projectes/smartxpand-hero/preparacio/dades_intermedies/area_estudi.gpkg"
 MUC_BRUT = "/Users/genismontaner/Projectes/smartxpand-hero/preparacio/dades_brutes/muc_diba_2023-01/muc_classificacio_area_estudi.geojson"
 CAPA_MUC = "muc_classificacio_2023"
-CAPA_HEX = "hex_indicadors"
+CAPA_HEX = "hexagons_300m"
 
 # 1. Corregeix geometries (alguns polígons oficials poden tenir petits errors) i desa al GeoPackage
 muc = processing.run("native:fixgeometries", {"INPUT": MUC_BRUT, "OUTPUT": "memory:"})["OUTPUT"]

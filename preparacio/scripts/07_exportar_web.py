@@ -50,7 +50,7 @@ barris = QgsVectorLayer(uri, "barris", "delimitedtext")
 index_barris = QgsSpatialIndex(barris.getFeatures())
 dades_barris = {b.id(): b for b in barris.getFeatures()}
 
-hexagons = QgsVectorLayer(f"{GPKG}|layername=hex_indicadors", "hex", "ogr")
+hexagons = QgsVectorLayer(f"{GPKG}|layername=hexagons_300m", "hex", "ogr")
 camps = [QgsField(n, hexagons.fields().field(n).type()) for n in CAMPS_HEX if n not in ("barri", "districte")]
 camps.insert(1, QgsField("barri", QVariant.String))
 camps.insert(2, QgsField("districte", QVariant.String))

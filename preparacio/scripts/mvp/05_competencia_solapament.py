@@ -1,4 +1,7 @@
 """
+RETIRAT el 29/11/2026 (mètode del MVP): la web ja no fa servir aquests indicadors.
+Es conserva com a històric. Llegia capes que ja no es regeneren.
+
 Pas 3.3 · Competència i solapament amb els clubs propis.
 
 S'executa DINS de QGIS, després de 04_poblacio_renda.py.
