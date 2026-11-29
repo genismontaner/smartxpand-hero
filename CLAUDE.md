@@ -147,7 +147,11 @@ En cada paso:
   (≤ 35 €/mes), gama media (35–70 €) y premium (> 70 €). Las marcas premium no
   publican precios: se usan fuentes secundarias o, sin cifra, "posicionamiento"
   (We/On, Àccura), marcado como tal. BDiR (gama media) y Àccura (premium) son
-  clasificaciones del proyecto pendientes de validar.
+  clasificaciones del proyecto pendientes de validar. Revisado el 29/11/2026: sin
+  precio oficial (DiR lo da tras dejar correo y teléfono; Àccura, por formulario);
+  directorios dan 45–48 €/mes a BDiR (apoya gama media); para Àccura solo hay una
+  tarifa corporativa de 59 € de 2015. Se valida en las pruebas con usuarios
+  (pregunta en el cierre de `validacio/guio_prova_director.md`).
 - Ubicaciones de gama media y premium: `dades_intermedies/clubs_segments_<fecha>.csv`
   (script 10). Anytime Fitness y Àccura salen de OSM (no verificados en web
   oficial: la de Anytime exige verificación humana).

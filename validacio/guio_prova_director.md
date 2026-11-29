@@ -99,6 +99,9 @@ falta para fiarte?»
 - ¿Qué tendría que tener para que pagaras por usarlo? ¿Cuánto pagáis hoy por un
   estudio de ubicación?
 - ¿A quién más debería enseñárselo?
+- En Barcelona, ¿dónde situarías BDiR y Àccura: low cost, gama media o premium?
+  (La herramienta los clasifica como gama media y premium; ninguno publica su
+  cuota oficial. Anota la respuesta en la hoja de observación.)
 
 Agradece, y **no prometas** funciones ni fechas.
 
@@ -132,6 +135,8 @@ Persona: ______ · Cargo / empresa: ______ · Fecha: ______ · Versión: publica
 **Contexto (cómo decide hoy):**
 
 **Cierre (útil / sobra / comité / pagaría):**
+
+**Segmento de BDiR y Àccura según la persona:** BDiR ______ · Àccura ______
 
 **Tres cambios que haría después de esta sesión:**
 1.
